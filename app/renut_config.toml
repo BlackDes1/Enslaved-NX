@@ -1,0 +1,32 @@
+# Enslaved-NX (title 4E4D07F1, media 68F2B28B, Unreal Engine 3) - ReXGlue codegen configuration.
+# The project keeps the base's internal name "renut" (generated/renut_*.h, the renut targets, out/renut_image.bin).
+# Register-diet keys (non_volatile_as_local, non_argument_as_local, elide_lr_stores) are OFF until audited on this game
+# (the base's lists were Beautiful Katamari's).
+
+includes = [
+"config/renut_funcs.toml",
+"config/renut_hooks.toml",
+"overrides.toml",
+]
+
+cr_as_local = true
+ctr_as_local = true
+xer_as_local = true
+reserved_as_local = true
+skip_msr = true
+dform_disp_split = true
+fctiwz_inline = true
+fcti_inline = true
+dcbt_prefetch = true
+rotate_word_shifts = true
+fp_compares_modeless = true
+fp_mode_lookahead = true
+fp_mode_lookahead_past_branch = true
+fp_copy_pairs = true
+fp_copy_forwarding = true
+div_inline = true
+fp_moves_modeless = true
+
+# setjmp / longjmp, by shape: setjmp checks a hook word, then `stfd f14,0(r3)`...; longjmp reloads `lfd f14,0(r7)`.
+setjmp_address = 0x82F01E90
+longjmp_address = 0x82F01A50

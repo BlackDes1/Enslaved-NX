@@ -1,0 +1,87 @@
+# The search is still running or was stopped (tools/prefetch_tune.py): its rules so far.
+825AE768 array 4 472f 708f 620f 408f 564f
+82EBF918 lines -840f -652f -768f -588f
+82EA864C lines -432 -312
+825B4F3C array 4 145 8 232 440 72
+82CEE7B0 array 8 8
+825B5820 ahead 64f
+825AE774 ahead 192f
+82E257B0 lines 3296f 3360f 3424f 3488f 3552f
+82CEE8F0 array 4 8
+825B16A0 array 12 36
+82CEF038 array 12 8 24
+825B16A0 array 4 76
+8238E93C lines 36 1184 1232 1328 1360
+82BAE9F4 lines 848 1116 1124 1021 1204 1248
+825B0488 ahead -64
+82583ABC lines 48 76 292f 424f 144f 520f 220f
+822F4A00 ahead 64
+82DDDAF4 lines 56 344
+826B65E8 ahead 256f
+82BB85A4 lines 736 1252 1092
+828825C4 lines 108 140f
+829492C4 ahead -64
+826CA070 run 8 8 2 1 16    # sub_826C9E60: an array of pointers, stride 8, loop of 140 instructions
+825B1598 run 4 8 2 1 28    # sub_825B1170: an array of pointers, stride 4, loop of 11 instructions
+825B161C run 4 8 2 1 28    # sub_825B1170: an array of pointers, stride 4, loop of 11 instructions
+825B1764 run 4 8 2 1 28    # sub_825B1170: an array of pointers, stride 4, loop of 11 instructions
+8285E6C8 run 144 8 2 1 248    # sub_8285E5D8: an array of pointers, stride 144, loop of 82 instructions
+82BAEDC8 run 4 8 2 1 16    # sub_82BAE878: an array of pointers, stride 4, loop of 10 instructions
+82BAEC38 run 4 8 2 1 968    # sub_82BAE878: an array of pointers, stride 4, loop of 15 instructions
+82BAEE00 run 4 8 2 1 328 472 572    # sub_82BAE878: an array of pointers, stride 4, loop of 16 instructions
+826DF4F0 run 4 8 2 1 580    # sub_826DF378: an array of pointers, stride 4, loop of 137 instructions
+826DF758 run 4 8 2 1 580    # sub_826DF378: an array of pointers, stride 4, loop of 170 instructions
+82886148 run 4 8 2 1 440    # sub_828857E0: an array of pointers, stride 4, loop of 9 instructions
+82885E78 run 4 8 2 1 440    # sub_828857E0: an array of pointers, stride 4, loop of 15 instructions
+82886584 run 4 8 2 1 16    # sub_828857E0: an array of pointers, stride 4, loop of 16 instructions
+8289AF48 run 4 8 2 1 20 116    # sub_8289A7C0: an array of pointers, stride 4, loop of 35 instructions
+8289B170 run 4 8 2 1 20 116    # sub_8289A7C0: an array of pointers, stride 4, loop of 35 instructions
+8289B270 run 4 8 2 1 20 116    # sub_8289A7C0: an array of pointers, stride 4, loop of 35 instructions
+82A76F70 run 12 8 2 1 24    # sub_82A76E98: an array of pointers, stride 12, loop of 53 instructions
+8249C818 run 4 8 2 1 16    # sub_8249C380: an array of pointers, stride 4, loop of 333 instructions
+825B0488 run 4 8 2 1 16 92    # sub_825B0418: an array of pointers, stride 4, loop of 80 instructions
+82743150 run 4 8 2 1 108    # sub_82742A50: an array of pointers, stride 4, loop of 528 instructions
+827431B4 run 4 8 2 1 144    # sub_82742A50: an array of pointers, stride 4, loop of 528 instructions
+8294CCD8 run 16 8 2 1 120    # sub_8294CC90: an array of pointers, stride 16, loop of 21 instructions
+8294CFAC run 8 8 2 1 16 120    # sub_8294CC90: an array of pointers, stride 8, loop of 21 instructions
+8294CEF8 run 16 8 2 1 120    # sub_8294CC90: an array of pointers, stride 16, loop of 40 instructions
+82890EA4 run 80 8 2 1 48    # sub_82890C68: an array of pointers, stride 80, loop of 141 instructions
+82890EB4 run 80 8 2 1 24    # sub_82890C68: an array of pointers, stride 80, loop of 141 instructions
+82388F58 run 4 8 2 1 92    # sub_82388ED8: an array of pointers, stride 4, loop of 25 instructions
+823894DC run 4 8 2 1 220 328    # sub_82388ED8: an array of pointers, stride 4, loop of 40 instructions
+825AE768 run 4 8 2 1 488    # sub_825AE660: an array of pointers, stride 4, loop of 63 instructions
+82A768EC run 4 8 2 1 16    # sub_82A76740: an array of pointers, stride 4, loop of 71 instructions
+8285DDE0 run 96 8 2 1 248    # sub_8285DCF0: an array of pointers, stride 96, loop of 82 instructions
+8288FF8C run 12 8 2 1 248    # sub_8288FE90: an array of pointers, stride 12, loop of 101 instructions
+8287F9A8 run 4 8 2 1 16 96 320 356 1028    # sub_8287F550: an array of pointers, stride 4, loop of 435 instructions
+826F8A14 run 4 8 2 1 448    # sub_826F88D8: an array of pointers, stride 4, loop of 8 instructions
+8287B100 run 4 8 2 1 36    # sub_8287ADB8: an array of pointers, stride 4, loop of 22 instructions
+828752E0 run 4 8 2 1 256    # sub_82875288: an array of pointers, stride 4, loop of 23 instructions
+82875A90 run 4 8 2 1 220 256    # sub_82875788: an array of pointers, stride 4, loop of 66 instructions
+826B2430 run 4 8 2 1 16 52 96 188 364    # sub_826B2210: an array of pointers, stride 4, loop of 181 instructions
+826D68E4 run 4 8 2 1 20    # sub_826D6230: an array of pointers, stride 4, loop of 170 instructions
+826D65D0 run 4 8 2 1 20    # sub_826D6230: an array of pointers, stride 4, loop of 177 instructions
+8289A770 run 4 8 2 1 116    # sub_8289A360: an array of pointers, stride 4, loop of 20 instructions
+8289A780 run 4 8 2 1 20    # sub_8289A360: an array of pointers, stride 4, loop of 20 instructions
+825B00DC run 28 8 2 1 16    # sub_825B0020: an array of pointers, stride 28, loop of 139 instructions
+825B0128 run 28 8 2 1 16    # sub_825B0020: an array of pointers, stride 28, loop of 139 instructions
+8288318C run 4 8 2 1 16    # sub_82882B30: an array of pointers, stride 4, loop of 261 instructions
+8261ACC8 run 4 8 2 1 88 204 296    # sub_8261AC70: an array of pointers, stride 4, loop of 109 instructions
+82883E38 run 4 8 2 1 20 116    # sub_82883D40: an array of pointers, stride 4, loop of 81 instructions
+8287B44C run 4 8 2 1 52    # sub_8287B3A0: an array of pointers, stride 4, loop of 19 instructions
+826470C8 run 4 8 2 1 84    # sub_82646660: an array of pointers, stride 4, loop of 39 instructions
+82884E9C run 4 8 2 1 20 60 116    # sub_82884D78: an array of pointers, stride 4, loop of 77 instructions
+82646F44 run 48 8 2 1 64    # sub_82646660: an array of pointers, stride 48, loop of 128 instructions
+826B3538 run 16 8 2 1 16 188    # sub_826B33D0: an array of pointers, stride 16, loop of 25 instructions
+8287ABE4 run 4 8 2 1 36    # sub_8287AAF0: an array of pointers, stride 4, loop of 28 instructions
+8287AC6C run 4 8 2 1 448    # sub_8287AAF0: an array of pointers, stride 4, loop of 34 instructions
+828A9204 run 12 8 2 1 248    # sub_828A9178: an array of pointers, stride 12, loop of 104 instructions
+828A923C run 12 8 2 1 240    # sub_828A9178: an array of pointers, stride 12, loop of 104 instructions
+828A92D0 run 12 8 2 1 248    # sub_828A9178: an array of pointers, stride 12, loop of 104 instructions
+828BA878 run 4 8 2 1 20 60 116    # sub_828BA590: an array of pointers, stride 4, loop of 422 instructions
+828BAA14 run 4 8 2 1 20 60 116    # sub_828BA590: an array of pointers, stride 4, loop of 422 instructions
+828EF8A0 run 4 8 2 1 16    # sub_828EF0B0: an array of pointers, stride 4, loop of 29 instructions
+828EF634 run 4 8 2 1 16    # sub_828EF0B0: an array of pointers, stride 4, loop of 35 instructions
+828EF6D4 run 4 8 2 1 16    # sub_828EF0B0: an array of pointers, stride 4, loop of 35 instructions
+8267CA44 run 4 8 2 1 16    # sub_8267CA10: an array of pointers, stride 4, loop of 18 instructions
+82949764 run 4 8 2 1 104 1072    # sub_82949728: an array of pointers, stride 4, loop of 34 instructions

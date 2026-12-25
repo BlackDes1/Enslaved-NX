@@ -1,0 +1,127 @@
+# Enslaved-NX: function boundaries from the analysis tools, each with its evidence.
+[functions]
+
+# Code pointers into unclaimed gaps, stored in data (vtables, callback tables) or built in code (lis/addi:
+# callbacks passed at run time), accepted by tools/pointer_fixpoint.py pass 1: the scratch listing fits
+# in the gap (or continues only into a registered function it branches to: "then the registered tail"),
+# ends in a terminator and reads no register that is undefined at a function entry. The comment says
+# where the pointer is stored ("pointer at") or built ("built at", inside the code range).
+"0x822B2308" = { }  # title update 1; the disc's 0x82232300: 5 instructions, pointer at 0x82058E04 (+7 more)
+"0x822E2CB8" = { }  # title update 1; the disc's 0x82263828: 12 instructions, pointer at 0x831B3DA8
+"0x822E2CE8" = { }  # title update 1; the disc's 0x82263858: 6 instructions, pointer at 0x831B3DAC
+"0x822F12D0" = { }  # title update 1; the disc's 0x82271E18: 11 instructions, pointer at 0x831B4178
+"0x82385048" = { }  # title update 1; the disc's 0x823050D8: 3 instructions, pointer at 0x8206F3BC (+19 more)
+"0x823A41A8" = { }  # title update 1; the disc's 0x82323DC8: 4 instructions, pointer at 0x82074844 (+4 more)
+"0x823A41B8" = { }  # title update 1; the disc's 0x82323DD8: 12 in the gap, then the registered tail sub_82323E08, pointer at 0x82074848 (+2 more)
+"0x82435BC0" = { }  # title update 1; the disc's 0x823B5D50: 2 instructions, pointer at 0x82095A4C (+2 more)
+"0x82435BD0" = { }  # title update 1; the disc's 0x823B5D60: 2 instructions, pointer at 0x82095BD0 (+1 more)
+"0x82435C28" = { }  # title update 1; the disc's 0x823B5D78: 3 instructions, pointer at 0x82095B38
+"0x824529B0" = { }  # title update 1; the disc's 0x823D2A40: 8 instructions, built at 0x823D2830
+"0x824A5918" = { }  # title update 1; the disc's 0x824250E0: 2 instructions, pointer at 0x820B35D0
+"0x82505388" = { }  # title update 1; the disc's 0x824844F8: 6 instructions, pointer at 0x831AFDC4 (+1 more)
+"0x82565C38" = { }  # title update 1; the disc's 0x824E4670: 5 instructions, pointer at 0x820E99D0 (+1 more)
+"0x82613430" = { }  # title update 1; the disc's 0x82591D68: 10 in the gap, then the registered tail sub_82591D90, pointer at 0x8209ADF0 (+27 more)
+"0x82719068" = { }  # title update 1; the disc's 0x82696918: 2 instructions, pointer at 0x82118D34
+"0x82732D18" = { }  # title update 1; the disc's 0x826B04F8: 13 in the gap, then the registered tail sub_826B052C, pointer at 0x8211A084
+"0x82795FC0" = { }  # title update 1; the disc's 0x82712F88: 2 instructions, pointer at 0x8212491C
+"0x8279E7C8" = { }  # title update 1; the disc's 0x8271B778: 8 instructions, pointer at 0x8212532C (+1 more)
+"0x827CE3D0" = { }  # title update 1; the disc's 0x8274B250: 8 instructions, pointer at 0x8206ECB8 (+16 more)
+"0x8282DD00" = { }  # title update 1; the disc's 0x827AA590: 5 instructions, pointer at 0x82138B10 (+1 more)
+"0x828C06D8" = { }  # title update 1; the disc's 0x8283C558: 8 instructions, pointer at 0x82143328 (+11 more)
+"0x829458A0" = { }  # title update 1; the disc's 0x828C1098: 16 instructions, pointer at 0x821542E8 (+2 more)
+"0x829622D0" = { }  # title update 1; the disc's 0x828DC2A8: 4 instructions, built at 0x828D6C48 (+1 more)
+"0x8297E698" = { }  # title update 1; the disc's 0x828F8818: 2 instructions, pointer at 0x8215F9F4
+"0x829A72D8" = { }  # title update 1; the disc's 0x82921C28: 7 instructions, pointer at 0x831AD188 (+1 more)
+"0x829C7570" = { }  # title update 1; the disc's 0x82940300: 49 instructions, pointer at 0x82170C7C
+"0x82A2E0F8" = { }  # title update 1; the disc's 0x829A7280: 16 instructions, pointer at 0x82190C8C (+1 more)
+"0x82A6D3B0" = { }  # title update 1; the disc's 0x829E69B0: 13 instructions, built at 0x829E591C
+"0x82AA1868" = { }  # title update 1; the disc's 0x82A19538: 8 instructions, pointer at 0x821A5328
+"0x82AA1888" = { }  # title update 1; the disc's 0x82A19558: 9 instructions, pointer at 0x821A532C
+"0x82AA1948" = { }  # title update 1; the disc's 0x82A19618: 6 instructions, pointer at 0x821A534C
+"0x82AA19A8" = { }  # title update 1; the disc's 0x82A19630: 8 instructions, pointer at 0x821A5354
+"0x82AA3110" = { }  # title update 1; the disc's 0x82A1AD78: 2 instructions, pointer at 0x821A4D74
+"0x82AC89B8" = { }  # title update 1; the disc's 0x82A404B0: 5 in the gap, then the registered tail sub_82A404C4, pointer at 0x821B2370 (+16 more)
+"0x82ACF0F8" = { }  # title update 1; the disc's 0x82A46CD8: 10 instructions, pointer at 0x821BD014 (+1 more)
+"0x82ADCA00" = { }  # title update 1; the disc's 0x82A54460: 37 instructions, pointer at 0x821B6C98
+"0x82B352A0" = { }  # title update 1; the disc's 0x82A9CA70: 8 instructions, pointer at 0x821CE900
+"0x82B65BB0" = { }  # title update 1; the disc's 0x82ACD330: 5 instructions, pointer at 0x821D0368
+"0x82B65BF8" = { }  # title update 1; the disc's 0x82ACD378: 6 instructions, pointer at 0x821D0374
+"0x82B664C0" = { }  # title update 1; the disc's 0x82ACDBB0: 12 instructions, built at 0x82ACDD88
+"0x82B664F0" = { }  # title update 1; the disc's 0x82ACDBE0: 9 instructions, built at 0x82ACDD80 (+1 more)
+"0x82B6D208" = { }  # title update 1; the disc's 0x82AD4868: 2 instructions, pointer at 0x821D0548
+"0x82B80E68" = { }  # title update 1; the disc's 0x82AE8518: 14 in the gap, then the registered tail sub_82AE8550, pointer at 0x821D0814
+"0x82B99A60" = { }  # title update 1; the disc's 0x82B01698: 29 in the gap, then the registered tail sub_82B0170C, pointer at 0x821D2CAC (+1 more)
+"0x82BB1448" = { }  # title update 1; the disc's 0x82B19060: 2 instructions, pointer at 0x821D5254
+"0x82BFC3C8" = { }  # title update 1; the disc's 0x82B63E08: 4 instructions, built at 0x82B6406C
+"0x82BFD6D8" = { }  # title update 1; the disc's 0x82B65120: 6 instructions, pointer at 0x821DE414 (+8 more)
+"0x82BFD6F0" = { }  # title update 1; the disc's 0x82B65138: 6 instructions, pointer at 0x821DE420 (+8 more)
+"0x82BFD708" = { }  # title update 1; the disc's 0x82B65150: 6 instructions, pointer at 0x821DE418 (+8 more)
+"0x82BFD720" = { }  # title update 1; the disc's 0x82B65168: 6 instructions, pointer at 0x821DE41C (+8 more)
+"0x82C109A8" = { }  # title update 1; the disc's 0x82B77DF8: 2 instructions, pointer at 0x821DE838
+"0x82C109B0" = { }  # title update 1; the disc's 0x82B77E00: 2 instructions, pointer at 0x821DE844
+"0x82C3ED90" = { }  # title update 1; the disc's 0x82BA60C8: 15 instructions, pointer at 0x821DF1F4 (+10 more)
+"0x82C45F78" = { }  # title update 1; the disc's 0x82BACE68: 9 instructions, pointer at 0x821DFB00
+"0x82C58F20" = { }  # title update 1; the disc's 0x82BBFE10: 8 instructions, pointer at 0x821E0710
+"0x82C58F40" = { }  # title update 1; the disc's 0x82BBFE30: 13 instructions, pointer at 0x821E0714
+"0x82C59088" = { }  # title update 1; the disc's 0x82BBFF78: 12 instructions, pointer at 0x821E072C
+"0x82C590B8" = { }  # title update 1; the disc's 0x82BBFFA8: 12 instructions, pointer at 0x821E0730
+"0x82C590E8" = { }  # title update 1; the disc's 0x82BBFFD8: 5 instructions, pointer at 0x821E0690
+"0x82C71D58" = { }  # title update 1; the disc's 0x82BD8C40: 9 instructions, pointer at 0x821E0F68
+"0x82C71DB8" = { }  # title update 1; the disc's 0x82BD8CA0: 9 instructions, pointer at 0x821E0F70
+"0x82C73870" = { }  # title update 1; the disc's 0x82BDA748: 2 instructions, pointer at 0x821E1444
+"0x82C87FE8" = { }  # title update 1; the disc's 0x82BEF258: 5 instructions, pointer at 0x821DF1CC (+10 more)
+"0x82CCAF78" = { }  # title update 1; the disc's 0x82C31FF8: 13 instructions, pointer at 0x821E52C0 (+2 more)
+"0x82CE63F8" = { }  # title update 1; the disc's 0x82C4D460: 5 instructions, pointer at 0x821E5714
+"0x82D01E18" = { }  # title update 1; the disc's 0x82C68F18: 10 instructions, pointer at 0x821E5BC8
+"0x82D1C140" = { }  # title update 1; the disc's 0x82C83280: 38 in the gap, then the registered tail sub_82C83318, sub_82C83350, pointer at 0x821E6214
+"0x82D8A968" = { }  # title update 1; the disc's 0x82CF1B28: 6 in the gap, then the registered tail sub_82CF1B40, built at 0x82CE4D78
+"0x82DE23A0" = { }  # title update 1; the disc's 0x82D49660: 1 instructions, pointer at 0x82006144 (+3 more)
+"0x82E17328" = { }  # title update 1; the disc's 0x82D7E710: 2 instructions, pointer at 0x82006EA0
+"0x82E4C4F8" = { }  # title update 1; the disc's 0x82DB35B0: 2 instructions, pointer at 0x82009278
+"0x82E4F2A0" = { }  # title update 1; the disc's 0x82DB6370: 2 instructions, pointer at 0x8200944C
+"0x82E7F598" = { }  # title update 1; the disc's 0x82DE6980: 2 instructions, pointer at 0x82019784 (+4 more)
+"0x82E7F5A0" = { }  # title update 1; the disc's 0x82DE6988: 2 instructions, pointer at 0x82019794 (+4 more)
+"0x82E7F5A8" = { }  # title update 1; the disc's 0x82DE6990: 2 instructions, pointer at 0x820197BC
+"0x82E7F5B8" = { }  # title update 1; the disc's 0x82DE69A0: 2 instructions, pointer at 0x82019778 (+4 more)
+"0x82E7F5C0" = { }  # title update 1; the disc's 0x82DE69A8: 2 instructions, pointer at 0x8201978C (+4 more)
+"0x82E7F5C8" = { }  # title update 1; the disc's 0x82DE69B0: 2 instructions, pointer at 0x82019770 (+2 more)
+"0x82E843C8" = { }  # title update 1; the disc's 0x82DEB6D0: 2 instructions, pointer at 0x820197B4 (+4 more)
+"0x82E843D0" = { }  # title update 1; the disc's 0x82DEB6D8: 2 instructions, pointer at 0x82019774 (+4 more)
+"0x82E843D8" = { }  # title update 1; the disc's 0x82DEB6E0: 2 instructions, pointer at 0x82019B44
+"0x82E84400" = { }  # title update 1; the disc's 0x82DEB6F0: 2 instructions, pointer at 0x82019B30 (+1 more)
+"0x82E84408" = { }  # title update 1; the disc's 0x82DEB6F8: 2 instructions, pointer at 0x82019790 (+4 more)
+"0x82E84640" = { }  # title update 1; the disc's 0x82DEB978: 2 instructions, pointer at 0x8201977C (+4 more)
+"0x82E84648" = { }  # title update 1; the disc's 0x82DEB980: 2 instructions, pointer at 0x82019798 (+4 more)
+"0x82E84650" = { }  # title update 1; the disc's 0x82DEB988: 2 instructions, pointer at 0x82019C04
+"0x82E84660" = { }  # title update 1; the disc's 0x82DEB998: 2 instructions, pointer at 0x82019B28 (+1 more)
+"0x82E84668" = { }  # title update 1; the disc's 0x82DEB9A0: 2 instructions, pointer at 0x82019AF8 (+1 more)
+"0x82E84670" = { }  # title update 1; the disc's 0x82DEB9A8: 2 instructions, pointer at 0x820197AC (+4 more)
+"0x82E84D40" = { }  # title update 1; the disc's 0x82DEC080: 2 instructions, pointer at 0x82019C60
+"0x82E84D48" = { }  # title update 1; the disc's 0x82DEC088: 2 instructions, pointer at 0x82019C70
+"0x82E87AB0" = { }  # title update 1; the disc's 0x82DEEDF8: 11 in the gap, then the registered tail sub_82DEEE24, pointer at 0x82019E54
+"0x82E89000" = { }  # title update 1; the disc's 0x82DF03A8: 6 instructions, pointer at 0x82019F64
+"0x82E89C50" = { }  # title update 1; the disc's 0x82DF0F58: 2 instructions, pointer at 0x82019EF8
+"0x82EAA658" = { }  # title update 1; the disc's 0x82E11758: 2 instructions, pointer at 0x8201EB4C (+1 more)
+"0x82F32720" = { }  # title update 1; the disc's 0x82E99410: 68 in the gap, then the registered tail sub_82E99520, sub_82E9952C, sub_82E9956C, pointer at 0x820459C0
+"0x82F32890" = { }  # title update 1; the disc's 0x82E99580: 26 in the gap, then the registered tail sub_82E995E8, sub_82E99604, pointer at 0x820459CC
+"0x82F32928" = { }  # title update 1; the disc's 0x82E99618: 68 in the gap, then the registered tail sub_82E99728, sub_82E99734, sub_82E99774, pointer at 0x820459C8
+
+# Code pointers into unclaimed gaps, stored in data (vtables, callback tables) or built in code (lis/addi:
+# callbacks passed at run time), accepted by tools/pointer_fixpoint.py pass 1: the scratch listing fits
+# in the gap (or continues only into a registered function it branches to: "then the registered tail"),
+# ends in a terminator and reads no register that is undefined at a function entry. The comment says
+# where the pointer is stored ("pointer at") or built ("built at", inside the code range).
+"0x82435BC8" = { }  # 2 instructions, pointer at 0x82103E04 (+2 more)
+"0x82435BD8" = { }  # 4 instructions, built at 0x823BC6D4 (+4 more)
+"0x82435BE8" = { }  # 3 instructions, pointer at 0x82103EF0
+"0x82759340" = { }  # 4 instructions, pointer at 0x8218D1D4
+"0x82772B50" = { }  # 21 instructions, pointer at 0x8218D2FC
+"0x82AA1990" = { }  # 5 instructions, pointer at 0x82188150 (+1 more)
+"0x82B35288" = { }  # 5 instructions, pointer at 0x820D6A8C (+3 more)
+"0x82E7F5B0" = { }  # 2 instructions, pointer at 0x82019788 (+4 more)
+"0x82E843E0" = { }  # 2 instructions, pointer at 0x82019B34
+"0x82E843F0" = { }  # 2 instructions, pointer at 0x82019B20 (+1 more)
+"0x82E843F8" = { }  # 2 instructions, pointer at 0x820197A8 (+4 more)
+"0x82E84658" = { }  # 2 instructions, pointer at 0x82019BA4
+"0x82E85230" = { }  # 2 instructions, pointer at 0x82019C50
+"0x82EC79B8" = { }  # 2 instructions, pointer at 0x8203A9C0

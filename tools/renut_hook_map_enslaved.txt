@@ -1,0 +1,85 @@
+# Enslaved (4E4D07F1), XDK 2.0.9328, D3D9LTCG: Direct3D functions found 2026-12-23; read by tools/renut_remap_enslaved.py.
+# Evidence: "size a/b" = instructions in XDK 2.0.6534 or 5632 / here, in the same link order;
+# "lead" = same signature as 6534 (tools/xdk_sigmatch.py). Arguments dropped by the link-time code generation, read in
+# the code: CreateDevice (present parameters only, the device to 831FD340), Resolve (no clear colour, the stencil at
+# +84), ClearF (no stencil), BeginTiling (no clear colour or stencil), EndTiling (the device only), Bind (no Flags).
+# States: getter / setter / default records, render at 831A9B00 (101, the base's order), sampler at 831A9FC0 (20).
+82A7E2A8  D3DResource_AddRef                   size 29/29; calls itself (parent)
+82A7E320  D3DResource_Release                  size 32/32; calls itself, then 82A7DB70
+82A7E408  D3DResource_GetType                  lead
+82A7F0D8  Direct3D_CreateDevice                allocates, calls the device init 82A928E0 (VdInitializeEngines); called once, by 829F1F78
+82A7F1C0  D3DDevice_Release                    size 21/21; calls Uninitialize 82A92B48
+82A7F4E8  D3DDevice_GetDeviceCaps              lead
+82A84680  D3DDevice_SetScissorRect             size 63/62
+82A84778  D3DDevice_SetViewport                size 31/31; calls 82A82130
+82A82130  D3D_SetViewport                      size 153/150
+82A81E40  D3D_SetSurfaceClip                   size 184/188
+82A81DB0  D3D_SetSurfaceInfo                   called by both target setters
+82A847F8  D3DDevice_SetStreamSource            size 71/72
+82A84918  D3DDevice_SetIndices                 size 36/36
+82A849A8  D3DDevice_SetRenderTarget            size 217/211
+82A84CF8  D3DDevice_SetDepthStencilSurface     size 182/182
+82A85170  D3D_BlockSizeOfGpuFormat             lead, size 38/38
+82A85208  D3D_GetMaxMipLevels                  size 33/33
+82A85290  D3D_AlignTextureDimensions           size 72/72
+82A853B0  D3D_FindTextureSize                  size 220/220
+82A85720  D3D_GetTextureDimensions             size 38/38
+82A85858  D3D_GetMipTailLevelOffsetCoords      size 86/86
+82A859B0  D3D_GetLevelLayout                   size 241/244
+82A85D80  D3D_Get2DSurfaceDesc                 size 64/64
+82A85E80  D3D_Get3DSurfaceDesc                 size 64/64
+82A85F80  D3D_GetSubresourceLayout             size 303/288
+82A86400  D3D_LockSurface                      size 50/48
+82A864C0  D3D_Lock2DSurface                    size 35/35
+82A86550  D3D_Lock3DSurface                    size 42/42
+82A865F8  D3D_SetTextureHeader                 size 195/189
+82A86B60  D3DBaseTexture_GetLevelCount         lead, size 4/4
+82A86D08  D3DCubeTexture_GetCubeMapSurface     size 46/45
+82A86DD0  D3DVolumeTexture_GetVolumeLevel      size 43/49
+82A86E98  D3DDevice_CreateTexture              size 72/72
+82A86FB8  D3DDevice_CreateSurface              size 74/89; critical section (new here)
+82A87120  D3DSurface_GetDesc                   size 38/38
+82A871B8  D3DSurface_LockRect                  lead, size 8/8
+82A871D8  D3DSurface_UnlockRect                lead
+82A871F0  D3DVolume_GetDesc                    size 17/17
+82A87238  D3DVolume_LockBox                    lead, size 7/7
+82A87258  D3DDevice_SetTexture                 size 95/99
+82A87868  D3DDevice_SetVertexShaderConstantF   natives library (Bangai-O), 54 words
+82A87940  D3DDevice_SetPixelShaderConstantF    natives library (Bangai-O), 54 words
+82A87A50  D3DDevice_SetPixelShader             size 111/111
+82A87C10  XGRegisterVertexShader               size 62/62
+82A87D08  D3DDevice_SetVertexShader            size 115/115
+82A87ED8  XGSetVertexDeclaration_               (elements, declaration): writes a declaration in the game's memory; not hooked
+82A880A0  D3DDevice_BeginVertices              size 296/293
+82A88A98  D3DDevice_DrawVertices               size 250/251
+82A8AF80  D3DDevice_SetRingBufferParameters    size 273/282; the VdInitializeRingBuffer caller
+82A8BBE8  D3DDevice_Swap                       the only VdSwap caller
+82A901B8  D3DDevice_Resolve                    962 instructions; called after the scene by 829F3340 and by 829F23E0
+82A91350  D3DDevice_BeginTiling                clears, viewport; called by 829F10A8
+82A916A8  D3DDevice_EndTiling                  called by 829F1308
+82A92B48  D3D_CDevice_Uninitialize             VdShutdownEngines, VdSetGraphicsInterruptCallback
+82A7DB70  D3DResource_Destroy                  a jump by resource type; calls 82A91DC0 (HiZ), clears the HiZ owner 831FDD98
+82A7DD90  D3D_LockResource                     adds 256 (a lock) to Common; called by D3D_LockSurface and Unreal's buffer locks
+82A7E090  D3D_UnlockResource                   (resource, base, mip): flushes on the last lock; 43 callers
+82A7E3A0  D3DResource_GetDevice                adds a reference to the device, stores it to r4
+82A7F280  D3DDevice_UnsetAll                   clears targets, shaders, declaration, streams, textures
+82A86C38  D3DTexture_GetSurfaceLevel           (texture, level): GetSubresourceLayout with slice 0, allocates 48 bytes
+82A86DC0  D3D_Get2DSurfaceDesc_Thunk           b 82A85D80
+82A86DC8  D3D_Get3DSurfaceDesc_Thunk           b 82A85E80
+82A87A18  XGRegisterPixelShader                14 instructions as DmC's: Common 7, the physical part to +24
+82A87FC8  D3DDevice_SetShaderGPRAllocation     defaults 64 / 64; registers from +10920
+82A88538  D3DDevice_DrawVerticesUP             BeginVertices, memcpy, the ring to VerticesRingEnd
+82A88580  D3DDevice_BeginIndexedVertices       ppIndexData in r10, ppVertexData at the caller's +84
+82A88E88  D3DDevice_DrawIndexedVertices        size 278/275; loads the index buffer +12612
+82A89750  D3D_CDevice_BeginRingBig             (device, dwords): size 30
+82A89B10  D3D_RingBufferDeviceAllocate         (device, flags, *size, alignment)
+82A89D40  D3D_CDevice_AllocateInlineData       (device, dwords, alignment)
+82A8A760  D3D_CDevice_KickOffSegment           size 97/97
+82A8A9C0  D3D_CDevice_KickOff                  returns the ring pointer +48; size 64/64
+82A8AAC0  D3D_CDevice_BlockOnFence             (device, fence, type, no kick)
+82A8AE70  D3DDevice_BlockUntilIdle             writes an event, blocks on FenceTag
+82A8AEF0  D3DDevice_IsFencePending             (fence)
+82A8B6B0  D3D_SynchronizeToPresentationInterval  called by Unreal before the last Resolve and Swap
+82A8E780  D3DVertexShader_Bind                 (shader, declaration, strides, pixel shader)
+82A8FA90  D3DDevice_ClearF                     (device, flags, rect, colour, z)
+82A911E0  D3DDevice_SetPredication              (device, mask): the predication words +12884-12892

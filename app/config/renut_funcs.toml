@@ -1,0 +1,5 @@
+# Enslaved-NX: hand-written function boundaries, each with its evidence.
+[functions]
+# First codegen: "target not in any function" (tools/ppc_dis.py).
+"0x82E7BEA0" = { }  # addi r3,r3,8; b 0x82E7A8A8 (this-adjusting thunk), reached by b from 0x82E7BEAC
+"0x82E10100" = { }  # two words copied from r4 to r3+32, blr; reached by b from 0x82DE2594

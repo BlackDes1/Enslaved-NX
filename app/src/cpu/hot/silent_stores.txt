@@ -1,0 +1,25 @@
+# Stores that mostly find their value in place (tools/silent_stores.py), from a cache census of this game.
+82E8607C    # sub_82E86038 stw r27,72(r31): 2.2 % of the stores' L2 misses, 98 % of its stores change nothing
+82EA6DFC    # sub_82EA6DB0 stw r27,60(r10): 1.8 % of the stores' L2 misses, 98 % of its stores change nothing
+82887C20    # sub_82887BF0 stw r10,152(r11): 0.8 % of the stores' L2 misses, 98 % of its stores change nothing
+82BAEB30    # sub_82BAE878 stfs f0,496(r31): 0.6 % of the stores' L2 misses, 100 % of its stores change nothing
+82DE403C    # sub_82DE3FE8 stfs f0,0(r31): 0.5 % of the stores' L2 misses, 91 % of its stores change nothing
+8294CD14    # sub_8294CC90 stfs f31,16(r3): 0.4 % of the stores' L2 misses, 100 % of its stores change nothing
+82E8646C    # sub_82E86038 stw r11,8(r23): 0.3 % of the stores' L2 misses, 97 % of its stores change nothing
+82887C2C    # sub_82887BF0 stw r10,4(r9): 0.3 % of the stores' L2 misses, 100 % of its stores change nothing
+829C5F58    # sub_829C5C40 stfs f0,680(r31): 0.3 % of the stores' L2 misses, 100 % of its stores change nothing
+82BAEB54    # sub_82BAE878 stfs f10,512(r31): 0.3 % of the stores' L2 misses, 100 % of its stores change nothing
+82BAEB78    # sub_82BAE878 stfs f7,468(r31): 0.3 % of the stores' L2 misses, 100 % of its stores change nothing
+82D39788    # sub_82D38A70 stw r21,72(r24): 0.2 % of the stores' L2 misses, 100 % of its stores change nothing
+8278458C    # sub_82784498 stwu r11,4(r9): 0.2 % of the stores' L2 misses, 91 % of its stores change nothing
+829C6DD0    # sub_829C6DA8 stw r10,472(r11): 0.2 % of the stores' L2 misses, 100 % of its stores change nothing
+8237FDCC    # sub_8237FD68 stw r11,352(r3): 0.2 % of the stores' L2 misses, 93 % of its stores change nothing
+8237FDC0    # sub_8237FD68 stw r11,148(r3): 0.2 % of the stores' L2 misses, 93 % of its stores change nothing
+82DE404C    # sub_82DE3FE8 stfs f12,8(r31): 0.1 % of the stores' L2 misses, 98 % of its stores change nothing
+82EFCBE0    # sub_82EFCB90 stbu r9,1(r11): 0.1 % of the stores' L2 misses, 97 % of its stores change nothing
+82EA74F8    # sub_82EA74D0 stw r11,0(r10): 0.1 % of the stores' L2 misses, 100 % of its stores change nothing
+82D38A44    # sub_82D38898 stwx r27,r4,r11: 0.1 % of the stores' L2 misses, 97 % of its stores change nothing
+82EA74DC    # sub_82EA74D0 stwu r1,-1904(r1): 0.1 % of the stores' L2 misses, 100 % of its stores change nothing
+82890EA8    # sub_82890C68 std r10,32(r9): 0.1 % of the stores' L2 misses, 100 % of its stores change nothing
+82883334    # sub_82882B30 stw r22,8(r11): 0.1 % of the stores' L2 misses, 100 % of its stores change nothing
+8273689C    # sub_82736808 stw r30,212(r31): 0.1 % of the stores' L2 misses, 98 % of its stores change nothing

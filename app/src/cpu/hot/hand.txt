@@ -1,0 +1,12 @@
+# Enslaved-NX: per-game list, empty until measured on this game.
+82F00640 id=82C111C0 exact=r3   # C runtime memcpy, banjo-nx's native: the same 332 instructions as Nuts & Bolts 82C111C0 (tools/natives_find.py); console 2026-12-24 run6: 21 of 3,872 samples
+82F00CB0 id=827E7A40   # C runtime memset, banjo-nx's native: the same 40 instructions as Beautiful Katamari 827E7A40; console run6: 15 samples
+82EFD730 id=S827ED660 exact=r3   # C runtime _stricmp, the base's (Beautiful Katamari 827ED660); tools/natives_find.py: the same instructions
+82F01998 id=S827EB198 exact=r3   # C runtime control word translation (Beautiful Katamari 827EB198)
+82F039E8 id=S827F4F00 exact=r3   # C runtime status word to code (Beautiful Katamari 827F4F00)
+82F10080 id=S827FA7A0 exact=r3   # C runtime mbtowc of the C locale (Beautiful Katamari 827FA7A0)
+82F1CBB0 id=S824C9000   # 128-byte chunk copier, aligned source (Beautiful Katamari 824C9000)
+82F1D3A0 id=S824C97F0 inexact   # the same with dcbzl (Beautiful Katamari 824C97F0)
+82F1D730 id=S824C9B80 inexact   # the same, any source alignment (Beautiful Katamari 824C9B80)
+82F68ED0 id=S827E7C80 exact=r3   # C runtime strncmp (Beautiful Katamari 827E7C80)
+82EFBCF0 id=S827E9C40 exact=r3,r10   # C runtime wcslen (Beautiful Katamari 827E9C40)
