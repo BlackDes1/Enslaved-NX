@@ -1,0 +1,47 @@
+{
+  "title": "Enslaved: Odyssey to the West",
+  "package": "enslaved-nx",
+  "nro": "enslaved-nx.nro",
+  "icon": { "file": "nxeart", "width": 420, "height": 320, "crop": [110, 10, 300] },
+  "shaders": true,
+  "asis": [
+    "default\\.xex"
+  ],
+  "min_pack_size": 4096,
+  "zxc": [],
+  "lz4": [
+    "MonkeyGame/CookedXenon/.*\\.(bin|upk)"
+  ],
+  "skip": [
+    "\\$SystemUpdate/.*",
+    "\\$TitleUpdate/.*",
+    "achievements/.*",
+    "default\\.xexp",
+    "Binaries/.*\\.xexp"
+  ],
+  "needs": [
+    "MonkeyGame/CookedXenon/MonkeyGame\\.xxx",
+    "MonkeyGame/CookedXenon/GlobalShaderCache-Xbox360\\.bin",
+    "MonkeyGame/CookedXenon/Textures\\.tfc"
+  ],
+  "update": {
+    "title": "title update 1"
+  },
+  "dlc": true,
+  "lsfg": true,
+  "movies": {
+    "match": "MonkeyGame/Movies/.*\\.bik",
+    "container": "bink",
+    "fraction": 0.22,
+    "gop": 120,
+    "zxc": true
+  },
+  "texts": {
+    "game": "Your Xbox 360 disc of Enslaved: Odyssey to the West as an <code>.iso</code>, or the folder it was extracted to (with <code>default.xex</code>, <code>Binaries/</code> and <code>MonkeyGame/</code>).",
+    "update": "Title update 1, the game's only one: the port is made from its code, and <em>Pigsy's Perfect 10</em> needs it. Choose the Xbox 360 package (a LIVE file named like <code>TU_174Q1VH_...</code>), or the folder it was extracted to (with <code>default.xexp</code> and <code>Binaries/</code>).",
+    "dlc": "The game's downloadable content (<em>Pigsy's Perfect 10</em>, <em>Classic Monkey</em>, <em>Ninja Monkey</em>, <em>Sexy Robot Trip</em>), as the Xbox 360 packages you have (<code>LIVE</code> files), or a folder of them. The game reads them in place from <code>dlc/</code>. Give them here and not later: their shaders are made on this page too.",
+    "settings": "The game writes its settings file, <code>renut.toml</code>, at its first start. Hold <strong>A+B+X+Y+L+R</strong> during the game to open its options menu.",
+    "footer": "Enslaved: Odyssey to the West is a trademark of Bandai Namco Entertainment. Not affiliated with or endorsed by Bandai Namco, Ninja Theory, Microsoft or Nintendo.",
+    "movies": "Re-encode the movies to H.265 (recommended: 1.9 GB become about 0.6 GB, and the Switch's video hardware plays them). Needs a browser with an H.265 encoder (Chrome on a recent graphics card; Edge often has none); without one, or unticked, the original Bink movies are kept."
+  }
+}

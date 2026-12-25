@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><title>running</title>
+<!-- python serve.py 8193 . --test-files <game folder>, then /test/icon_browser.html in Chrome: the release's gzipped NRO
+     unpacked and given the icon of the served nxeart, as lib/install.js does it; the icon is shown -->
+<script type="module">
+import { gameIcon, withIcon } from '../lib/icon.js';
+const out = (t) => document.body.append(Object.assign(document.createElement('p'), { textContent: t }));
+try {
+  const get = async (u) => new Uint8Array(await (await fetch(u)).arrayBuffer());
+  const game = await (await fetch('../game.json')).json(), build = (await (await fetch('../release/manifest.json')).json()).builds[0];
+  const nro = new Uint8Array(await new Response(new Blob([await get(`../release/${build.nro}.gz`)]).stream()
+    .pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const hex = [...new Uint8Array(await crypto.subtle.digest('SHA-256', nro))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  if (hex !== build.nro_sha256) throw new Error(`NRO ${hex}`);
+  const art = await get('/_test/nxeart');
+  const icon = await gameIcon([{ path: 'nxeart', size: art.length, read: async (a, n) => art.slice(a, a + n) }], game.icon);
+  if (!icon) throw new Error('no icon');
+  const made = withIcon(nro, icon);
+  document.body.append(Object.assign(new Image(), { src: URL.createObjectURL(new Blob([icon], { type: 'image/jpeg' })) }));
+  out(`NRO ${nro.length} -> ${made.length} bytes, icon ${icon.length} bytes`); document.title = 'DONE';
+} catch (e) { out(String(e)); document.title = 'FAILED'; }
+</script>

@@ -1,0 +1,63 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Bink movie test</title>
+<!-- enslaved-nx-installer (2026-12-25): lib/media.js's reencodeInto, as lib/install.js runs it, on the Bink movies of a
+     served folder, into a zip; the log is the zip's last entry (log.txt), or, on a failure, what follows it in the file.
+       python serve.py 8193 . --test-files <folder with MonkeyGame/Movies/*.bik> --test-out <out.zip>
+       open http://127.0.0.1:8193/test/bink_browser.html
+     Game data: never commit or share what it writes. -->
+<pre id="out"></pre>
+<script type="module">
+import { CODECS } from '../lib/lz4b.js';
+import { mediaSetup, reencodeInto } from '../lib/media.js';
+import { canEncodeHevc } from '../lib/biks.js';
+import { workerPool } from '../lib/pool.js';
+import { ZipWriter } from '../lib/zip.js';
+
+let text = '', written = 0;
+const log = (t) => { text += t + '\n'; document.getElementById('out').textContent = text; };
+const sink = {
+  async write(bytes) {
+    const r = await fetch(`/_test_write?offset=${written}`, { method: 'POST', body: bytes.slice() });
+    if (!r.ok) throw new Error(`write: HTTP ${r.status}`);
+    written += bytes.length;
+  },
+  async close() {},
+};
+try {
+  const game = await (await fetch('../game.json')).json();
+  const re = new RegExp(`^(?:${game.movies.match})$`, 'i');
+  const movies = (await (await fetch('/_test_list')).json()).filter((f) => re.test(f.path));
+  log(`${navigator.userAgent}\nH.265 encoder: ${await canEncodeHevc()}; ${movies.length} movies`);
+  const cores = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 4) - 1));
+  const workers = await Promise.all(Array.from({ length: cores }, () => new Promise((resolve) => {
+    const w = new Worker('../pack_worker.js', { type: 'module' });
+    w.addEventListener('message', () => resolve({ w, post: (m, t) => w.postMessage(m, t),
+                                                  onMessage: (cb) => w.addEventListener('message', ({ data }) => cb(data)) }),
+                       { once: true });
+  })));
+  const pool = workerPool(workers);
+  const compress = (bytes, codec) =>
+    pool.run({ bytes, codec, level: CODECS[codec].level, block: CODECS[codec].block }, [bytes.buffer]).then((r) => r.bytes);
+  const loadBink = async () => (await import('../wasm/bink.mjs')).default({ print: () => {}, printErr: () => {} });
+  const setup = await mediaSetup(game, { movies: true, audio: false }, { loadBink }, log);
+  const zip = new ZipWriter(sink);
+  for (const f of movies) {
+    const t0 = performance.now();
+    const file = { path: f.path, size: f.size, read: async (o, n) => new Uint8Array(await (await fetch(
+      `/_test/${f.path}`, { headers: { Range: `bytes=${o}-${o + n - 1}` } })).arrayBuffer()) };
+    const r = await reencodeInto(zip, 'out', file, 'hevc', { game, setup, compress, cores, audioFiles: [] });
+    log(`${f.path}: ${JSON.stringify({ from: f.size, name: r.name, size: r.size, why: r.why })}, ` +
+        `${((performance.now() - t0) / 1000).toFixed(1)} s`);
+    if (!r.name) throw new Error(`kept as it is: ${r.why}`);
+  }
+  log('DONE');
+  await zip.addBytes('log.txt', new TextEncoder().encode(text));
+  await zip.finish();
+  document.title = 'DONE';
+} catch (e) {
+  log(`FAILED: ${e.stack || e}`);
+  document.title = 'FAILED';
+  await sink.write(new TextEncoder().encode(text)).catch(() => {});
+}
+</script>
