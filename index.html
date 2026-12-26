@@ -23,8 +23,9 @@
     h1 { font-size: clamp(3rem, 8vw, 4.75rem); }
     .lead { font-size: 1.15rem; max-width: 480px; margin: 10px 0 0; }
     .version { display: inline-block; margin-top: 10px; color: #c9e6de; }
-    main { position: relative; z-index: 2; max-width: 1120px; margin: -58px auto 0; padding: 0 24px 40px; display: grid;
-      grid-template-columns: minmax(0, 1fr) 380px; gap: 16px 24px; align-items: start; }
+    main { position: relative; z-index: 2; max-width: 1120px; margin: -58px auto 0; padding: 0 24px 40px; }
+    /* a box of its own, so the sticky package box stops above the full-width section */
+    .columns { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 16px 24px; align-items: start; margin-bottom: 16px; }
     .steps { display: grid; gap: 16px; }
     section { background: var(--panel); border-radius: 14px; padding: 22px 26px; }
     h2 { font-size: 1.75rem; margin-bottom: 14px; }
@@ -52,10 +53,10 @@
     progress { width: 100%; height: 14px; margin-top: 12px; accent-color: #14655d; }
     #log { font: 13px/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; max-height: 16em; overflow: auto; margin-top: 8px; }
     .error { color: var(--bad); }
-    .wide { grid-column: 1 / -1; } ol { margin: 0; padding-left: 22px; } li { margin: 6px 0; max-width: 80ch; }
+    ol { margin: 0; padding-left: 22px; } li { margin: 6px 0; max-width: 80ch; }
     footer a { color: var(--sky); }
-    footer { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
-    @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } .package { position: static; } .hero { min-height: 480px; } .hero img { object-position: 66% 0; height: 70%; } .hero::after { background: linear-gradient(transparent 25%, #07191a 68%); } section { padding: 20px 18px; } main, .hero div { padding-left: 16px; padding-right: 16px; } }
+    footer { color: var(--muted); font-size: .9rem; }
+    @media (max-width: 860px) { .columns { grid-template-columns: minmax(0, 1fr); } .package { position: static; } .hero { min-height: 480px; } .hero img { object-position: 66% 0; height: 70%; } .hero::after { background: linear-gradient(transparent 25%, #07191a 68%); } section { padding: 20px 18px; } main, .hero div { padding-left: 16px; padding-right: 16px; } }
   </style>
 </head>
 <body>
@@ -69,6 +70,7 @@
   </div>
 </header>
 <main>
+<div class="columns">
 <div class="steps">
   <section>
     <h2><span class="n">1. </span>Choose your game</h2>
@@ -156,7 +158,8 @@
     <progress id="bar" max="1" value="0" hidden></progress>
     <div id="log" role="log" aria-live="polite"></div>
   </section>
-  <section class="wide">
+</div>
+  <section>
     <h2><span class="n">4. </span>Copy it to the Switch</h2>
     <ol>
       <li>If you have an older version, delete its <code>switch/<span data-game="package"></span>/game_root</code> folder
