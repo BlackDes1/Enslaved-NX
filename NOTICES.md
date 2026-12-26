@@ -35,9 +35,5 @@ built on [renut-nx-webinstaller](https://github.com/ChanseyIsTheBest/renut-nx-we
 (Emscripten 6.0.11). `wasm/zxc.*`, `wasm/xma.*` and `wasm/wmv3.*` are vivapinata-nx-installer's, built by
 `wasm/src/zxc/build.sh`, `wasm/src/xma/build.sh` and `wasm/src/wmv3/build.sh` (Emscripten).
 
-The licenses of the software in the NRO are listed in the port's repository, with its source code. `icon.png` is
-this port's own drawing.
-
-The page's header picture is the [Enslaved hero by Middle](https://www.steamgriddb.com/hero/831) on SteamGridDB, made from
-the game's artwork (© its owners). It is not in this repository: SteamGridDB allows personal use only. To show it on your
-own computer, save it as `art/hero.jpg`.
+The licenses of the software in the NRO are listed in the port's repository, with its source code. `icon.png` and
+`header.jpg` (made by `tools/header_art.py`) are this port's own drawings; neither holds material of the game.
