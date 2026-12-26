@@ -3,8 +3,8 @@
 An unofficial Nintendo Switch port of *Enslaved: Odyssey to the West* (Xbox 360), made by static recompilation with ReXGlue
 and Renut's Direct3D renderer on deko3d. It also builds for Windows, which is where most of it is tested.
 
-**You need your own copy of the game.** This repository holds no game files, no pictures of the game and no code generated
-from it. The Switch package is made in your browser from your own copy:
+**You need your own copy of the game.** This repository holds no game files and no pictures of the game, and this branch no
+code generated from it (the `installer` branch has the finished program, which is the game's code translated for the Switch). The Switch package is made in your browser from your own copy:
 the installer is this repository's `installer` branch (`python serve.py 8193 .` there, then http://127.0.0.1:8193/ in Chrome).
 
 ## What works
