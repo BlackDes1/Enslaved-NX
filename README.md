@@ -5,7 +5,7 @@ and Renut's Direct3D renderer on deko3d. It also builds for Windows, which is wh
 
 **You need your own copy of the game.** This repository holds no game files, no pictures of the game and no code generated
 from it. The Switch package is made in your browser from your own copy:
-[the installer](https://blackdes1.github.io/Enslaved-NX/).
+the installer is this repository's `installer` branch (`python serve.py 8193 .` there, then http://127.0.0.1:8193/ in Chrome).
 
 ## What works
 
