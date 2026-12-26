@@ -7,64 +7,72 @@
   <meta name="description" content="Builds the Nintendo Switch package of a renut-ultimate port from your own copy of the game, in your browser.">
   <link rel="icon" href="./icon.png">
   <style>
-    /* renut_nx_ultimate_installer: a port changes the colours here, game.json and icon.png */
-    :root { color-scheme: dark; --bg: #071a1c; --panel: rgba(12, 40, 42, .88); --inset: rgba(4, 18, 20, .82); --text: #eef2ff;
-      --muted: #a9c4bf; --accent: #ff8a3c; --sky: #56d3c2; --primary: #c65a1e; --good: #5fd27f; --bad: #ff6b6b;
-      --line: rgba(255, 255, 255, .12); }
-    * { box-sizing: border-box; }
+    @font-face { font-family: Barlow; font-weight: 400; src: url(./fonts/b400.woff2); }
+    @font-face { font-family: Barlow; font-weight: 600; src: url(./fonts/b600.woff2); }
+    @font-face { font-family: "Barlow Condensed"; font-weight: 700; src: url(./fonts/bc700.woff2); }
+    :root { color-scheme: dark; --bg: #07191a; --panel: #0f2f2f; --inset: #0a2425; --text: #eaf5f0; --muted: #b5cfc9;
+      --accent: #ff8a3c; --sky: #56d3c2; --good: #8fe6a4; --bad: #ff9c8f; --line: #28504e; }
+    * { box-sizing: border-box; min-width: 0; }
     [hidden] { display: none !important; }
-    body { margin: 0; min-height: 100vh; color: var(--text); background: var(--bg);
-      font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
-    body::before { content: ""; position: fixed; inset: 0; z-index: -1;
-      background: radial-gradient(60% 45% at 85% 10%, rgba(255, 181, 71, .16), transparent 70%),
-                  radial-gradient(70% 55% at 10% 20%, rgba(106, 168, 255, .24), transparent 70%), var(--bg); }
-    main { max-width: 860px; margin: 0 auto; padding: 28px 16px; display: flex; flex-direction: column; gap: 14px; }
-    header { text-align: center; }
-    h1 { font-size: 2.2rem; font-weight: 900; margin: 0 0 12px; overflow-wrap: anywhere; }
-    h1 span { color: var(--accent); }
-    .icon { display: block; width: 160px; height: 160px; margin: 0 auto 14px; border-radius: 22px; object-fit: cover;
-      border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(0, 0, 0, .55); }
-    .lead { color: var(--muted); margin: 0 auto; max-width: 680px; }
-    .version { display: inline-block; margin-top: 10px; padding: 2px 10px; border: 1px solid var(--accent); border-radius: 999px;
-      color: var(--accent); font-size: .85rem; font-weight: 700; }
-    section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 20px; }
-    h2 { font-size: 1.1em; margin: 0 0 10px; }
-    button, label.button { display: inline-block; background: #12484a; color: #fff; border: 1px solid #2b7d7c; border-radius: 10px;
-      padding: .5em 1.05em; font: inherit; font-weight: 700; cursor: pointer; margin: 0 6px 6px 0; }
-    button.primary:not(:disabled) { background: var(--primary); border-color: #ef8a4c; }
-    button:disabled { background: #111a30; border-color: #111a30; color: #5b6890; cursor: default; }
+    body { margin: 0; color: var(--text); background: var(--bg); font: 16px/1.5 Barlow, "Segoe UI", system-ui, sans-serif; }
+    h1, h2 { font-family: "Barlow Condensed", "Arial Narrow", Barlow, "Segoe UI", sans-serif; font-weight: 700; line-height: 1.05; margin: 0; }
+    .hero { position: relative; min-height: 480px; display: flex; align-items: flex-end; background: #1d6a63; overflow: hidden; }
+    .hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 25%; }
+    .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 62%, #07191a), linear-gradient(90deg, rgba(7, 25, 26, .88), rgba(7, 25, 26, .6) 38%, transparent 62%); }
+    .hero div { position: relative; z-index: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 32px 24px 92px; }
+    h1 { font-size: clamp(3rem, 8vw, 4.75rem); }
+    .lead { font-size: 1.15rem; max-width: 480px; margin: 10px 0 0; }
+    .version { display: inline-block; margin-top: 10px; color: #c9e6de; }
+    main { position: relative; z-index: 2; max-width: 1120px; margin: -58px auto 0; padding: 0 24px 40px; display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px; gap: 16px 24px; align-items: start; }
+    .steps { display: grid; gap: 16px; }
+    section { background: var(--panel); border-radius: 14px; padding: 22px 26px; }
+    h2 { font-size: 1.75rem; margin-bottom: 14px; }
+    button, label.button { display: inline-flex; align-items: center; min-height: 46px; background: transparent; color: var(--text);
+      border: 1px solid #4b8f89; border-radius: 9px; padding: 0 18px; font: inherit; font-weight: 600; cursor: pointer; margin: 0 8px 8px 0; }
+    label.button.first { background: var(--accent); border-color: var(--accent); color: #231000; }
+    label.button:hover, button:not(:disabled):hover { filter: brightness(1.12); }
+    :focus-visible, input[type=file]:focus-visible + * { outline: 3px solid #fff; outline-offset: 2px; }
     input[type=file] { position: absolute; opacity: 0; width: 1px; height: 1px; }
-    .chosen { color: var(--muted); margin-top: 8px; }
-    .detected { margin-top: 12px; background: var(--inset); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px;
-      word-break: break-word; }
-    .detected.good { border-color: var(--good); color: var(--good); }
-    .detected.bad { border-color: var(--bad); color: var(--bad); }
-    .option { display: flex; gap: 10px; align-items: flex-start; margin: 4px 0 12px; color: var(--muted); }
-    .option input { margin-top: 5px; }
-    .coverage { flex-direction: column; gap: 4px; margin-left: 26px; }
-    .coverage label { display: flex; gap: 8px; align-items: flex-start; }
-    progress { width: 100%; height: 12px; margin-top: 12px; accent-color: var(--sky); }
-    #log { font: 13px/1.45 ui-monospace, monospace; color: var(--muted); white-space: pre-wrap; max-height: 14em; overflow: auto;
-      margin-top: 8px; }
+    .chosen, .note { color: var(--muted); margin: 8px 0 0; }
+    .detected { margin-top: 12px; background: var(--inset); border-radius: 9px; padding: 10px 14px; word-break: break-word; }
+    .detected.good { color: var(--good); } .detected.bad { color: var(--bad); }
+    code { overflow-wrap: anywhere; background: var(--inset); padding: 1px 5px; border-radius: 4px; }
+    details { margin: 0 0 14px; color: var(--muted); } summary { cursor: pointer; color: var(--text); min-height: 32px; }
+    /* the box on the right: what is in the package, and the button */
+    .package { position: sticky; top: 16px; background: #d7efe6; color: #0a2322; --muted: #2d4b47; --inset: #c0dfd4; --bad: #9a2413; --text: #0a2322; }
+    .package dl { margin: 0 0 16px; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; }
+    .package dd { margin: 0; font-weight: 600; text-align: right; } .package dd.missing { color: #9a3a00; } .package dd.ready { color: #14602c; }
+    .option { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; font-size: .95rem; }
+    .option input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: #14655d; }
+    #reencode-note { margin-bottom: 12px; }
+    .coverage { flex-direction: column; }
+    #create { width: 100%; justify-content: center; min-height: 56px; font-size: 1.1rem; margin: 4px 0; background: #b8480c; border-color: #b8480c; color: #fff; }
+    #create:disabled { background: #a9c8be; border-color: #a9c8be; color: #1c3a36; cursor: default; }
+    progress { width: 100%; height: 14px; margin-top: 12px; accent-color: #14655d; }
+    #log { font: 13px/1.45 ui-monospace, Consolas, monospace; white-space: pre-wrap; max-height: 16em; overflow: auto; margin-top: 8px; }
     .error { color: var(--bad); }
-    ol { margin: 0; padding-left: 20px; }
-    code { overflow-wrap: anywhere; background: rgba(0, 0, 0, .45); border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; }
-    .note { color: var(--muted); font-size: .92rem; margin: 10px 0 0; }
-    footer { text-align: center; color: var(--muted); font-size: .85rem; }
+    .wide { grid-column: 1 / -1; } ol { margin: 0; padding-left: 22px; } li { margin: 6px 0; max-width: 80ch; }
+    footer a { color: var(--sky); }
+    footer { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 860px) { main { grid-template-columns: minmax(0, 1fr); } .package { position: static; } .hero { min-height: 480px; } .hero img { object-position: 66% 0; height: 70%; } .hero::after { background: linear-gradient(transparent 25%, #07191a 68%); } section { padding: 20px 18px; } main, .hero div { padding-left: 16px; padding-right: 16px; } }
   </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1><span data-game="package"></span> web installer</h1>
-    <img class="icon" src="./icon.png" alt="" width="160" height="160" onerror="this.hidden = true">
-    <p class="lead">Builds the <strong>Nintendo Switch</strong> package of <strong data-game="title"></strong> from your own
-      copy. Everything runs in <strong>this browser</strong>: nothing is uploaded.</p>
+<header class="hero">
+  <img src="./art/hero.jpg" alt="" onerror="this.remove()">
+  <div>
+    <h1>Enslaved-NX</h1>
+    <p class="lead">Builds the <strong>Nintendo Switch</strong> package of <span data-game="title"></span> from your own copy.
+      It all happens in this browser: nothing is uploaded.</p>
     <span class="version" id="version"></span>
-  </header>
+  </div>
+</header>
+<main>
+<div class="steps">
   <section>
     <h2><span class="n">1. </span>Choose your game</h2>
-    <label class="button" for="iso">Choose the disc image (.iso)</label>
+    <label class="button first" for="iso">Choose the disc image (.iso)</label>
     <label class="button" for="folder">Choose an extracted folder</label>
     <input id="iso" type="file" accept=".iso">
     <input id="folder" type="file" webkitdirectory>
@@ -75,7 +83,7 @@
   <!-- blur-nx-installer (2026-11-18): the title update, for a port recompiled from one (game.json "update") -->
   <section id="update-step" hidden>
     <h2><span class="n"></span>Add <span data-update="title"></span></h2>
-    <label class="button" for="update">Choose the update package</label>
+    <label class="button first" for="update">Choose the update package</label>
     <label class="button" for="update-folder">Choose an extracted folder</label>
     <input id="update" type="file">
     <input id="update-folder" type="file" webkitdirectory>
@@ -97,18 +105,26 @@
        shaders, made here from the player's own Lossless.dll (lib/lsfg.js); game.json "lsfg" -->
   <section id="lsfg-step" hidden>
     <h2><span class="n"></span>Add frame generation (optional)</h2>
-    <p>The port can add a generated frame between each two of the game's own (its menu's "Frame generation (LSFG)"
+    <p class="note" style="margin:0 0 8px">Smoother motion, made from your own copy of Lossless Scaling.</p>
+    <details><summary>How it works</summary><p>The port can add a generated frame between each two of the game's own (its menu's "Frame generation (LSFG)"
       row). That needs shaders made from your own copy of Lossless Scaling's <code>Lossless.dll</code> (in its Steam
       folder on your PC). Choose it here: the shaders are made in this browser and go into the package, in
       <code>config/lsfg/Cache/Deko3D/</code>, the folder every port and emulator with LSFG reads (one copy is enough: skip this step if
-      your SD card has it already). The DLL never leaves this computer and is not put in the zip.</p>
+      your SD card has it already). The DLL never leaves this computer and is not put in the zip.</p></details>
     <label class="button" for="dll">Choose Lossless.dll</label>
     <input id="dll" type="file" accept=".dll">
     <button id="lsfg-remove" type="button" hidden>Leave it out</button>
     <div class="chosen" id="lsfg-state">Not added: the package has no frame generation shaders.</div>
   </section>
-  <section>
-    <h2><span class="n">3. </span>Create the package</h2>
+</div>
+  <section class="package">
+    <h2><span class="n">3. </span>Your package</h2>
+    <dl>
+      <dt>Game</dt><dd data-of="detected" data-none="Missing">Missing</dd>
+      <dt>Title update 1</dt><dd data-of="update-detected" data-none="Missing">Missing</dd>
+      <dt>DLC</dt><dd data-of="dlc-detected" data-none="None">None</dd>
+      <dt>Frame generation</dt><dd data-of="lsfg-state" data-none="None">None</dd>
+    </dl>
     <label class="option" id="compile-row"><input id="compile" type="checkbox" checked>
       <span>Compile the shaders for the Switch here (recommended: the game starts and plays without compile stutters).
         Unticked, the Switch compiles each one the first time the game draws with it.</span></label>
@@ -140,7 +156,7 @@
     <progress id="bar" max="1" value="0" hidden></progress>
     <div id="log" role="log" aria-live="polite"></div>
   </section>
-  <section>
+  <section class="wide">
     <h2><span class="n">4. </span>Copy it to the Switch</h2>
     <ol>
       <li>If you have an older version, delete its <code>switch/<span data-game="package"></span>/game_root</code> folder
@@ -155,9 +171,24 @@
   <footer>
     <p>Made with renut_nx_ultimate_installer (GPL-3.0), from kameo-nx-installer, rr6-nx-installer and
       katamari-nx-installer. See NOTICES.md.</p>
+    <p>Header picture: <a href="https://www.steamgriddb.com/hero/831">Enslaved hero by Middle</a>, from SteamGridDB (not part of the
+      repository). Fonts: Barlow and Barlow Condensed by The Barlow Project Authors (OFL 1.1).</p>
     <p data-text="footer"></p>
   </footer>
 </main>
 <script type="module" src="./app.js"></script>
+<script>
+// "Your package": each line follows its step's message
+for (const dd of document.querySelectorAll('[data-of]')) {
+  const el = document.getElementById(dd.dataset.of);
+  const show = () => {
+    const good = !el.hidden && el.classList.contains('good'), bad = !el.hidden && el.classList.contains('bad');
+    dd.textContent = good ? 'Ready' : bad ? 'Check it' : dd.dataset.none;
+    dd.className = good ? 'ready' : bad || dd.dataset.none === 'Missing' ? 'missing' : '';
+  };
+  new MutationObserver(show).observe(el, { attributes: true, childList: true });
+  show();
+}
+</script>
 </body>
 </html>

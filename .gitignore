@@ -8,5 +8,7 @@ test/out_*
 out/
 *.lz4b
 *.zip
+# the header picture (NOTICES.md): not ours to distribute; the page shows a plain header without it
+art/
 # Pyodide's standard library: the page loads it (blur-nx-installer de297ce found it never committed: shaders failed)
 !vendor/pyodide/python_stdlib.zip

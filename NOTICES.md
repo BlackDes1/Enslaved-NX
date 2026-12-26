@@ -26,6 +26,7 @@ built on [renut-nx-webinstaller](https://github.com/ChanseyIsTheBest/renut-nx-we
 | The title update's reader and patch (`lib/stfs.js`, `lib/update.js`, `lib/xexp.js`, `wasm/src/xexp/xexp_wasm.c`), from blur-nx-installer (ChanseyIsTheBest, 2026-11-18); `lib/xexp.js` and `xexp_wasm.c` follow [Xenia](https://github.com/xenia-project/xenia)'s XexModule::ApplyPatch and LZX delta records as the base's SDK has them | `lib/`, `wasm/src/xexp/` | GPL-3.0 (Xenia's parts: BSD-3-Clause) |
 | [xxHash](https://github.com/Cyan4973/xxHash) and [{fmt}](https://github.com/fmtlib/fmt), in the translator | `wasm/renut_hlsl.*` | BSD-2-Clause; MIT |
 | [Kenney](https://www.kenney.nl)'s Input Prompts 1.5: the Switch button pictures in the game's prompts | `release/enslaved-nx.nro` | CC0 1.0 |
+| [Barlow and Barlow Condensed](https://github.com/jpt/barlow) by The Barlow Project Authors, as packed by Fontsource | `fonts/` | OFL 1.1 (`fonts/LICENSE`) |
 | [Emscripten](https://emscripten.org) 6.0.11 runtime and the musl libc it links | `wasm/*.mjs`, `wasm/*.wasm` | MIT and NCSA |
 
 `wasm/renut_hlsl.*` is built by `wasm/src/translator/build_wasm_translator.sh`, `wasm/uam.*` by
@@ -34,5 +35,9 @@ built on [renut-nx-webinstaller](https://github.com/ChanseyIsTheBest/renut-nx-we
 (Emscripten 6.0.11). `wasm/zxc.*`, `wasm/xma.*` and `wasm/wmv3.*` are vivapinata-nx-installer's, built by
 `wasm/src/zxc/build.sh`, `wasm/src/xma/build.sh` and `wasm/src/wmv3/build.sh` (Emscripten).
 
-The licenses of the software in the NRO are listed in the port's repository, with its source code. The example's
-`icon.png` is Beautiful Katamari's artwork, © Bandai Namco Entertainment.
+The licenses of the software in the NRO are listed in the port's repository, with its source code. `icon.png` is
+this port's own drawing.
+
+The page's header picture is the [Enslaved hero by Middle](https://www.steamgriddb.com/hero/831) on SteamGridDB, made from
+the game's artwork (© its owners). It is not in this repository: SteamGridDB allows personal use only. To show it on your
+own computer, save it as `art/hero.jpg`.
